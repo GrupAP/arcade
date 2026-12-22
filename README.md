@@ -4,7 +4,9 @@ Every game GRUPAP has made, on one page: https://arcade.grupap.ec
 
 ![GRUPAP Arcade](og.png)
 
-Static HTML, CSS and JavaScript. No build step, no dependencies, no CDN; the fonts are in `fonts/` under the SIL Open Font License.
+Static HTML, CSS and a few lines of JavaScript for the filter. No build step, no dependencies, no CDN; the fonts are in `fonts/` under the SIL Open Font License (Press Start 2P for the sign and labels, Jersey 10 for the cabinet names, Rubik for text).
+
+Each cabinet shows a real screenshot of its game, in `covers/`.
 
 ## Games
 
@@ -28,12 +30,23 @@ Open http://localhost:8000.
 
 Each game is one `<article class="cabinet">` in `index.html`.
 
-- `data-state` is `playable`, `upcoming` or `fair`. The counters and the filter read it, so nothing else needs updating.
-- `--neon` is the color of the cabinet.
-- A playable game has `<a class="play" href="…">Jugar</a>`. The others have `<p class="cabinet__reason">` instead.
-- `data-scene` names the function in `screens.js` that draws the cabinet's screen on a 128×96 canvas.
+- `data-state` is `playable`, `upcoming` or `fair`. It sets the color of the status tag, and the counters and the filter read it, so nothing else needs updating.
+- `--neon` is the color of the cabinet: its marquee, side trim and screen glow.
+- The screen is a 16:9 screenshot in `covers/`, at 960×540 (`<name>.webp`) and 640×360 (`<name>-640.webp`).
+- A playable game has `<a class="coin" href="…">Jugar</a>` next to the joystick. The others have `<p class="cabinet__reason">` instead, and an upcoming game can put a `<p class="tape">` across its screen.
 
-When SOMBRAP or ClubAP goes live, change its `data-state` to `playable`, its status text to `Jugable`, and replace the reason with the button.
+When SOMBRAP or ClubAP goes live, change its `data-state` to `playable`, its tag to `Jugable`, drop the tape, and replace the reason with the button.
+
+### Covers
+
+Take the screenshot at 1280×720 and convert it:
+
+```bash
+magick shot.png -resize 960x540^ -gravity north -extent 960x540 -quality 78 covers/game.webp
+magick shot.png -resize 640x360^ -gravity north -extent 640x360 -quality 74 covers/game-640.webp
+```
+
+PeleAP and BombTaws come from their public pages. SOMBRAP, ClubAP and Bootcamp Arcade are not online, so their covers were taken by running each repo locally (`npm run dev`).
 
 ## Publishing
 
