@@ -1,0 +1,143 @@
+@font-face{font-family:"Tilt Neon";src:url(fonts/tilt-neon.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Jersey 10";src:url(fonts/jersey-10.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Rubik;src:url(fonts/rubik.woff2) format("woff2");font-weight:400 700;font-display:swap}
+
+:root{
+  --carpet:#0d0f3a;
+  --cabinet:#1c2069;
+  --cabinet-edge:#31379a;
+  --glass:#05061a;
+  --paper:#f4f1ff;
+  --muted:#bfc1ee;
+  --pink:#ff4f9a;
+  --cyan:#3dd9ff;
+  --coin:#ffe45c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:var(--carpet);-webkit-text-size-adjust:100%}
+body{
+  min-height:100dvh;
+  display:flex;flex-direction:column;
+  font:400 1rem/1.5 Rubik,system-ui,sans-serif;
+  color:var(--paper);
+  background:var(--carpet) url(carpet.svg) center top/320px;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coin);outline-offset:3px}
+
+.sign{
+  padding:max(2.5rem,env(safe-area-inset-top)) 1rem 1.75rem;
+  text-align:center;
+  background:radial-gradient(ellipse 60rem 22rem at 50% 6rem,var(--carpet) 45%,transparent);
+}
+.sign__name{
+  font:400 clamp(3.9rem,20vw,8rem)/.92 "Tilt Neon",Rubik,sans-serif;
+  letter-spacing:.01em;
+}
+.tube{display:inline-block;color:#fff;text-shadow:0 0 .03em #fff,0 0 .09em var(--tube),0 0 .2em var(--tube),0 0 .5em var(--tube)}
+.tube--pink{--tube:var(--pink);color:#ffe3ef}
+.tube--cyan{--tube:var(--cyan);color:#e0f9ff;animation:strike 1.3s steps(1) both}
+@keyframes strike{0%,22%,34%,52%{opacity:.18}14%,28%,44%,60%,100%{opacity:1}}
+.sign__intro{max-width:34rem;margin:1.25rem auto 0;color:var(--paper);text-wrap:balance}
+
+.scoreboard{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  max-width:34rem;margin:1.5rem auto 0;
+  background:var(--glass);
+  border:3px solid var(--cabinet-edge);border-radius:10px;
+  overflow:hidden;
+}
+.scoreboard button{
+  display:flex;flex-direction:column;align-items:center;
+  min-height:4.75rem;padding:.4rem .1rem .6rem;
+  border:0;background:none;color:var(--muted);
+  font:500 .8125rem/1.2 Rubik,sans-serif;cursor:pointer;
+}
+.scoreboard b{font:400 2.6rem/1 "Jersey 10",monospace;color:var(--coin)}
+.scoreboard button:hover{color:var(--paper)}
+.scoreboard button[aria-pressed=true]{background:var(--coin);color:#1a1547}
+.scoreboard button[aria-pressed=true] b{color:#1a1547}
+.scoreboard button:focus-visible{outline-offset:-5px}
+
+.hall{
+  width:100%;max-width:74rem;margin:0 auto;padding:1rem 1rem 3.5rem;
+  display:grid;gap:2.25rem 1.75rem;
+  grid-template-columns:minmax(0,26rem);justify-content:center;
+}
+
+.cabinet{position:relative;display:flex;flex-direction:column;filter:drop-shadow(0 14px 10px #05061a)}
+.cabinet__marquee{
+  padding:.15rem 1rem .3rem;
+  font:400 clamp(2.4rem,11vw,3rem)/1.1 "Jersey 10",monospace;
+  text-align:center;color:#160f3a;
+  background:linear-gradient(#ffffff66,transparent 60%),var(--neon);
+  border-radius:12px 12px 0 0;
+  box-shadow:0 0 34px -4px var(--neon);
+}
+.cabinet__screen{
+  position:relative;margin:0 14px;padding:14px;
+  background:var(--glass);
+  border-inline:3px solid var(--cabinet-edge);
+}
+.cabinet__screen canvas{display:block;width:100%;aspect-ratio:4/3;image-rendering:pixelated;border-radius:8px;background:#000}
+.cabinet__screen::after{
+  content:"";position:absolute;inset:14px;border-radius:8px;pointer-events:none;
+  background:
+    repeating-linear-gradient(#0000 0 2px,#0004 2px 4px),
+    radial-gradient(ellipse at center,#0000 62%,#0007);
+  box-shadow:0 0 26px -4px var(--neon);
+}
+.cabinet__panel{
+  flex:1;
+  display:grid;grid-template-columns:1fr auto;align-items:center;align-content:space-between;
+  gap:.9rem 1rem;padding:1.6rem 1.4rem 1.4rem;
+  background:linear-gradient(var(--cabinet-edge),var(--cabinet) 26px);
+  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 26px,100% 100%,0 100%,0 26px);
+}
+.cabinet__pitch{grid-column:1/-1;font-size:1.0625rem}
+.cabinet__status{display:flex;align-items:center;gap:.55rem;font-weight:600}
+.cabinet__status::before{content:"";flex:none;width:.7rem;height:.7rem;border-radius:50%;background:#4d528f;box-shadow:inset 0 0 0 2px #0004}
+.cabinet__reason{grid-column:1/-1;margin-top:-.7rem;color:var(--muted);font-size:.9375rem}
+
+[data-state=playable] .cabinet__status::before{background:var(--neon);box-shadow:0 0 10px 1px var(--neon)}
+[data-state=upcoming] .cabinet__marquee{background:color-mix(in srgb,var(--neon) 30%,#171a52);color:color-mix(in srgb,var(--neon) 60%,#fff);box-shadow:none}
+[data-state=upcoming] canvas{filter:brightness(.8) saturate(.75)}
+[data-state=upcoming] .cabinet__screen::after{box-shadow:none}
+
+.play{
+  position:relative;
+  display:inline-grid;place-items:center;
+  min-width:8.5rem;min-height:3.25rem;margin-bottom:6px;padding:.2rem 1.6rem .4rem;
+  border-radius:99px;
+  font:400 2rem/1 "Jersey 10",monospace;text-decoration:none;
+  color:#1a1547;background:var(--coin);
+  box-shadow:0 6px 0 #b8860f,inset 0 3px 0 #fff9;
+  transition:transform .08s,box-shadow .08s;
+}
+.play:hover{background:#fff08f}
+.play:active{transform:translateY(5px);box-shadow:0 1px 0 #b8860f,inset 0 3px 0 #fff9}
+
+.exit{
+  margin-top:auto;padding:1.5rem 1rem max(1.5rem,env(safe-area-inset-bottom));
+  display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 2rem;align-items:center;
+  background:var(--glass);color:var(--muted);text-align:center;
+}
+.exit nav{display:flex;gap:1.5rem}
+.exit a{display:inline-block;padding:.6rem 0;color:var(--paper);font-weight:600;text-underline-offset:.25em}
+.exit a:hover{color:var(--coin)}
+
+@media (min-width:46rem){
+  .sign{padding-top:3.5rem}
+  .hall{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:64rem){
+  .hall{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cabinet{grid-column:span 2}
+  .hall[data-filter=all] .cabinet[data-state=playable]{grid-column:span 3}
+}
+@media (prefers-reduced-motion:reduce){
+  .tube--cyan{animation:none}
+  .play{transition:none}
+}
