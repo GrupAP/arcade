@@ -43,7 +43,7 @@ If Pages is ever turned off: Settings → Pages → Deploy from a branch → `ma
 
 ### Domain
 
-The `CNAME` file sets the custom domain to `arcade.grupap.ec`. In the DNS panel of `grupap.ec`, add:
+The `CNAME` file sets the custom domain to `arcade.grupap.ec`. The DNS of `grupap.ec` is on Cloudflare. There, add this record as **DNS only** (grey cloud), so GitHub can issue the certificate:
 
 | Type | Name | Value |
 | --- | --- | --- |
