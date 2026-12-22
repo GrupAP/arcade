@@ -108,6 +108,15 @@ function setUpBombTimer() {
   }, 1000);
 }
 
+function showDinoBest() {
+  try {
+    const best = Number(localStorage.getItem("grupap-dino-best")) || 0;
+    document.querySelector("[data-dino-best]").textContent = String(best).padStart(5, "0");
+  } catch {
+    return;
+  }
+}
+
 const COIN_LINES = [
   "Gracias, pero es gratis",
   "En serio, es gratis",
@@ -152,4 +161,6 @@ function setUpCoinSlot() {
 
 setUpFloor();
 setUpBombTimer();
+showDinoBest();
+addEventListener("pageshow", showDinoBest);
 setUpCoinSlot();
