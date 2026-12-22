@@ -29,9 +29,9 @@
       <span class="marquee__brand">GRUPAP</span>
       <span class="marquee__word">ARCADE</span>
     </h1>
-    <p class="marquee__coin" aria-hidden="true"><span>Inserta una moneda</span></p>
+    <button class="slot" type="button" data-slot><span class="slot__coin" aria-hidden="true"></span><span class="slot__text" role="status">Inserta una moneda</span></button>
   </div>
-  <p class="sign__intro">Los juegos que hemos hecho en GRUPAP, en un solo salón. Elige una máquina y juega desde el navegador.</p>
+  <p class="sign__intro">Los juegos que hemos hecho en GRUPAP, en un solo salón. Elige una máquina; las monedas las ponemos nosotros.</p>
   <div class="selector" role="group" aria-label="Filtrar juegos">
     <button type="button" data-filter="all" aria-pressed="true"><b>5</b><span>Todos</span></button>
     <button type="button" data-filter="playable" aria-pressed="false" class="is-playable"><b>2</b><span>Jugables</span></button>
@@ -43,16 +43,19 @@
 <main class="hall" aria-label="Juegos">
   <article class="cabinet" data-state="playable" style="--neon:#ff5a4e">
     <h2 class="cabinet__marquee"><span>PeleAP</span></h2>
+    <button class="buddy buddy--left" type="button" data-line="Apúrate, que el 31 me queman." aria-label="Hablar con El Año Viejo"><img src="buddies/anio-viejo.webp" width="108" height="144" alt=""></button>
+    <button class="buddy buddy--right" type="button" data-line="Primero bailo. Después pego." aria-label="Hablar con El Diablo de Píllaro"><img src="buddies/diablo.webp" width="108" height="144" alt=""></button>
+    <p class="bubble" role="status"></p>
     <div class="cabinet__bezel">
       <div class="cabinet__screen">
-        <img src="covers/peleap.webp" srcset="covers/peleap-640.webp 640w, covers/peleap.webp 960w" sizes="(min-width:64rem) 34rem, (min-width:46rem) 46vw, 92vw" width="960" height="540" alt="Menú de PeleAP con El Año Viejo y Cantuña a los lados" loading="eager">
+        <img src="covers/peleap-1.webp" data-frames="covers/peleap-2.webp covers/peleap-3.webp covers/peleap-4.webp covers/peleap-5.webp" width="800" height="450" alt="PeleAP: menú, elección de leyenda y una pelea en el Malecón 2000" loading="eager">
       </div>
       <p class="tag">Jugable</p>
     </div>
     <div class="cabinet__deck">
-      <p class="cabinet__pitch">Pelea 1v1 con tu cuerpo como una de las 12 leyendas del Ecuador. Reta a un amigo con un link o entrena contra la CPU.</p>
+      <p class="cabinet__pitch">Pelea 1v1 con tu cuerpo como una de las 12 leyendas del Ecuador. La cámara es el control: si lanzas un puño, tu leyenda también.</p>
       <div class="cabinet__controls">
-        <span class="stick" aria-hidden="true"></span>
+        <span class="lens" aria-hidden="true"></span>
         <a class="coin" href="https://grupap.github.io/pelea/" aria-label="Jugar PeleAP">Jugar</a>
       </div>
     </div>
@@ -60,16 +63,20 @@
 
   <article class="cabinet" data-state="playable" style="--neon:#ffb43d">
     <h2 class="cabinet__marquee"><span>BombTaws</span></h2>
+    <button class="buddy buddy--bombi" type="button" data-line="Tranqui, todavía hay tiempo." aria-label="Hablar con Bombi">
+      <svg viewBox="0 -6 64 66" width="88" height="91" aria-hidden="true"><path d="M38 13c2-7 9-8 14-12" fill="none" stroke="#8a7a66" stroke-width="5" stroke-linecap="round"/><g class="spark"><circle cx="52" cy="2" r="7" fill="#ff8a1f"/><circle cx="52" cy="2" r="3.5" fill="#fff6cf"/></g><circle cx="31" cy="35" r="23" fill="#f2c94c"/><rect x="24" y="9" width="16" height="9" rx="4" fill="#3b342c"/><circle cx="25" cy="29" r="3.5" fill="#151119"/><circle cx="39" cy="29" r="3.5" fill="#151119"/><path d="M26 40h12" stroke="#151119" stroke-width="3" stroke-linecap="round"/></svg>
+    </button>
+    <p class="bubble" role="status"></p>
     <div class="cabinet__bezel">
       <div class="cabinet__screen">
-        <img src="covers/bombtaws.webp" srcset="covers/bombtaws-640.webp 640w, covers/bombtaws.webp 960w" sizes="(min-width:64rem) 34rem, (min-width:46rem) 46vw, 92vw" width="960" height="540" alt="Pantalla de inicio de BombTaws: escoge tu bomba entre Python, SQL y POO" loading="eager">
+        <img src="covers/bombtaws-1.webp" data-frames="covers/bombtaws-2.webp covers/bombtaws-3.webp covers/bombtaws-4.webp" width="800" height="450" alt="BombTaws: elección de bomba y módulos de cables y código por resolver" loading="eager">
       </div>
       <p class="tag">Modo práctica</p>
     </div>
     <div class="cabinet__deck">
-      <p class="cabinet__pitch">Desactiva una bomba antes que tu rival resolviendo Python, SQL y POO. Por ahora, en modo práctica.</p>
+      <p class="cabinet__pitch">Desactiva una bomba resolviendo Python, SQL y POO. Por ahora sin rival: solo tú contra el reloj.</p>
       <div class="cabinet__controls">
-        <span class="stick" aria-hidden="true"></span>
+        <span class="timer" data-timer aria-hidden="true">05:00</span>
         <a class="coin" href="https://bombtaws.vercel.app/" aria-label="Practicar en BombTaws">Practicar</a>
       </div>
     </div>
@@ -77,45 +84,49 @@
 
   <article class="cabinet" data-state="upcoming" style="--neon:#e9dcc0">
     <h2 class="cabinet__marquee"><span>SOMBRAP</span></h2>
+    <button class="buddy buddy--sombrap" type="button" data-line="Yo salto. Ella me copia." aria-label="Hablar con la luz y la sombra"><img src="buddies/luz.webp" width="72" height="99" alt=""><img src="buddies/sombra.webp" width="72" height="99" alt=""></button>
+    <p class="bubble" role="status"></p>
     <div class="cabinet__bezel">
       <div class="cabinet__screen">
-        <img src="covers/sombrap.webp" srcset="covers/sombrap-640.webp 640w, covers/sombrap.webp 960w" sizes="(min-width:64rem) 22rem, (min-width:46rem) 46vw, 92vw" width="960" height="540" alt="Pantalla de título de SOMBRAP con el espejo encantado" loading="lazy">
-        <p class="tape" aria-hidden="true">Fuera de servicio</p>
+        <img src="covers/sombrap-1.webp" data-frames="covers/sombrap-2.webp covers/sombrap-3.webp covers/sombrap-4.webp" width="800" height="450" alt="SOMBRAP: título con el espejo y la primera sala" loading="lazy">
       </div>
       <p class="tag">Próximamente</p>
     </div>
     <div class="cabinet__deck">
-      <p class="cabinet__pitch">Puzzle de plataformas donde juegas cada sala dos veces: primero con tu luz y luego con tu sombra.</p>
-      <p class="cabinet__reason">Volverá cuando su servidor esté arriba.</p>
+      <p class="cabinet__pitch">Puzzle de plataformas donde juegas cada sala dos veces: primero eres tu luz y luego la sombra que le abre camino.</p>
+      <p class="note">No la golpees. El que se cayó fue el servidor.</p>
     </div>
   </article>
 
   <article class="cabinet" data-state="upcoming" style="--neon:#4fe08a">
     <h2 class="cabinet__marquee"><span>ClubAP</span></h2>
+    <button class="buddy buddy--right buddy--turtle" type="button" data-line="Ya voy, ya voy." aria-label="Hablar con la tortuga"><img src="buddies/tortuga.webp" width="86" height="130" alt=""></button>
+    <p class="bubble" role="status"></p>
     <div class="cabinet__bezel">
       <div class="cabinet__screen">
-        <img src="covers/clubap.webp" srcset="covers/clubap-640.webp 640w, covers/clubap.webp 960w" sizes="(min-width:64rem) 22rem, (min-width:46rem) 46vw, 92vw" width="960" height="540" alt="Una tortuga en la sala de TAWS dentro de ClubAP" loading="lazy">
-        <p class="tape" aria-hidden="true">En construcción</p>
+        <img src="covers/clubap-1.webp" data-frames="covers/clubap-2.webp covers/clubap-3.webp" width="800" height="450" alt="ClubAP: una tortuga caminando por la sala de TAWS" loading="lazy">
       </div>
       <p class="tag">Próximamente</p>
     </div>
     <div class="cabinet__deck">
       <p class="cabinet__pitch">El campus de la ESPOL convertido en un mundo de 13 salas para pasear, chatear y vestir a tu tortuga.</p>
-      <p class="cabinet__reason">Le falta el servidor multijugador.</p>
+      <p class="note">Falta el servidor multijugador. La tortuga espera sin apuro.</p>
     </div>
   </article>
 
   <article class="cabinet" data-state="fair" style="--neon:#3dd9ff">
     <h2 class="cabinet__marquee"><span>Bootcamp Arcade</span></h2>
+    <button class="buddy buddy--right" type="button" data-line="¿Quién escribió este código?" aria-label="Hablar con Legacy Kong"><img src="buddies/kong.webp" width="117" height="114" alt=""></button>
+    <p class="bubble" role="status"></p>
     <div class="cabinet__bezel">
       <div class="cabinet__screen">
-        <img src="covers/bootcamp-arcade.webp" srcset="covers/bootcamp-arcade-640.webp 640w, covers/bootcamp-arcade.webp 960w" sizes="(min-width:64rem) 22rem, (min-width:46rem) 46vw, 92vw" width="960" height="540" alt="Legacy Kong, uno de los minijuegos de Bootcamp Arcade" loading="lazy">
+        <img src="covers/bootcamp-arcade-1.webp" data-frames="covers/bootcamp-arcade-2.webp covers/bootcamp-arcade-3.webp covers/bootcamp-arcade-4.webp" width="800" height="450" alt="Bootcamp Arcade: sus tres minijuegos, Legacy Kong, Query-Man y Overfit" loading="lazy">
       </div>
       <p class="tag">De feria</p>
     </div>
     <div class="cabinet__deck">
-      <p class="cabinet__pitch">3 minijuegos retro para la feria de Coding Bootcamps ESPOL. Se controla desde el teléfono.</p>
-      <p class="cabinet__reason">Se juega en persona, en el stand.</p>
+      <p class="cabinet__pitch">3 minijuegos retro para la feria de Coding Bootcamps ESPOL. Tu teléfono es el control.</p>
+      <p class="note">Me fui a la feria. Búscame en el stand.</p>
     </div>
   </article>
 </main>
@@ -125,5 +136,6 @@
   <nav aria-label="Enlaces de GRUPAP"><a href="https://grupap.ec">grupap.ec</a> <a href="https://github.com/GrupAP">GitHub</a></nav>
 </footer>
 <script src="filter.js" defer></script>
+<script src="machines.js" defer></script>
 </body>
 </html>

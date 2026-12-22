@@ -4,9 +4,14 @@ Every game GRUPAP has made, on one page: https://arcade.grupap.ec
 
 ![GRUPAP Arcade](og.png)
 
-Static HTML, CSS and a few lines of JavaScript for the filter. No build step, no dependencies, no CDN; the fonts are in `fonts/` under the SIL Open Font License (Press Start 2P for the sign and labels, Jersey 10 for the cabinet names, Chakra Petch for text).
+Static HTML, CSS and JavaScript. No build step, no dependencies, no CDN.
 
-Each cabinet shows a real screenshot of its game, in `covers/`.
+- `index.html`: the sign and one cabinet per game.
+- `filter.js`: the counters that double as the filter.
+- `machines.js`: what moves. The screens cycle through real screenshots, the characters talk, the bomb timer runs and the coin slot takes coins. Under reduced motion the screens stay on their first image and the CSS animations stop.
+- `covers/`: real screenshots of each game.
+- `buddies/`: the characters, taken from the art of each game.
+- `fonts/`: Press Start 2P, Jersey 10 and Chakra Petch under the SIL Open Font License, Permanent Marker under Apache 2.0.
 
 ## Games
 
@@ -30,23 +35,23 @@ Open http://localhost:8000.
 
 Each game is one `<article class="cabinet">` in `index.html`.
 
-- `data-state` is `playable`, `upcoming` or `fair`. It sets the color of the status tag, and the counters and the filter read it, so nothing else needs updating. An `upcoming` cabinet has its sign switched off.
-- `--neon` is the color of the cabinet: its marquee, side trim and screen glow.
-- The screen is a 16:9 screenshot in `covers/`, at 960×540 (`<name>.webp`) and 640×360 (`<name>-640.webp`).
-- A playable game has `<a class="coin" href="…">Jugar</a>` next to the joystick. The others have `<p class="cabinet__reason">` instead, and an upcoming game can put a `<p class="tape">` across its screen.
+- `data-state` is `playable`, `upcoming` or `fair`. It sets the color of the status tag, and the counters and the filter read it. An `upcoming` cabinet has its sign switched off.
+- `--neon` is the color of the cabinet.
+- The screen shows `covers/<name>-1.webp`; `data-frames` lists the screenshots it cycles through after that.
+- `<button class="buddy">` is the character on top. `data-line` is what it says when it comes into view or is tapped.
+- A playable game has `<a class="coin" href="…">Jugar</a>` next to its own control: a camera for PeleAP, a timer for BombTaws. The others have a taped `<p class="note">` that says why they are not playable.
 
-When SOMBRAP or ClubAP goes live, change its `data-state` to `playable`, its tag to `Jugable`, drop the tape, and replace the reason with the button.
+When SOMBRAP or ClubAP goes live, change its `data-state` to `playable`, its tag to `Jugable`, and replace the note with the button.
 
-### Covers
+### Screenshots
 
-Take the screenshot at 1280×720, crop to the part that shows the game if it reads too small, and convert it:
+Take them at 1280×720, crop to the part that shows the game if it reads too small, and convert:
 
 ```bash
-magick shot.png -resize 960x540^ -gravity north -extent 960x540 -quality 78 covers/game.webp
-magick shot.png -resize 640x360^ -gravity north -extent 640x360 -quality 74 covers/game-640.webp
+magick shot.png -resize 800x450! -quality 80 covers/game-1.webp
 ```
 
-PeleAP and BombTaws come from their public pages. SOMBRAP, ClubAP and Bootcamp Arcade are not online, so their covers were taken by running each repo locally (`npm run dev`).
+PeleAP and BombTaws come from their public pages. SOMBRAP, ClubAP and Bootcamp Arcade are not online, so theirs were taken by running each repo locally (`npm run dev`).
 
 ## Publishing
 
