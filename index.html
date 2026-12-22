@@ -17,7 +17,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=a892d45f79">
+<link rel="stylesheet" href="styles.css?v=656c0c1561">
 </head>
 <body>
 <div class="room" aria-hidden="true"></div>
@@ -33,8 +33,8 @@
   </div>
   <p class="sign__intro">Los juegos que hemos hecho en GRUPAP, en un solo salón. Elige una máquina; las monedas las ponemos nosotros.</p>
   <div class="selector" role="group" aria-label="Filtrar juegos">
-    <button type="button" data-filter="all" aria-pressed="true"><b>5</b><span>Todos</span></button>
-    <button type="button" data-filter="playable" aria-pressed="false" class="is-playable"><b>2</b><span>Jugables</span></button>
+    <button type="button" data-filter="all" aria-pressed="true"><b>6</b><span>Todos</span></button>
+    <button type="button" data-filter="playable" aria-pressed="false" class="is-playable"><b>3</b><span>Jugables</span></button>
     <button type="button" data-filter="upcoming" aria-pressed="false" class="is-upcoming"><b>2</b><span>Próximamente</span></button>
     <button type="button" data-filter="fair" aria-pressed="false" class="is-fair"><b>1</b><span>De feria</span></button>
   </div>
@@ -59,6 +59,28 @@
       <div class="cabinet__controls">
         <span class="lens" aria-hidden="true"></span>
         <a class="coin" href="https://grupap.github.io/pelea/" aria-label="Jugar PeleAP">Jugar</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="cabinet cabinet--wide cabinet--full" data-state="playable" style="--neon:#ff6ec7">
+    <h2 class="cabinet__marquee"><span>GRUPAP Dino</span></h2>
+    <div class="cabinet__stage">
+      <button class="buddy buddy--left buddy--dino" type="button" data-line="65 millones de años entrenando." aria-label="Hablar con el dino"><img src="buddies/dino.webp" width="92" height="96" alt=""></button>
+      <p class="bubble" role="status"></p>
+      <button class="buddy buddy--right buddy--moth" type="button" data-line="No soy un bug, soy una feature." aria-label="Hablar con el bug volador"><img src="buddies/bug.webp" width="80" height="50" alt=""></button>
+    </div>
+    <div class="cabinet__bezel">
+      <div class="cabinet__screen">
+        <img src="covers/dino-1.webp" data-frames="covers/dino-2.webp covers/dino-3.webp covers/dino-4.webp" width="800" height="450" alt="GRUPAP Dino: el dino salta dos cactus, se agacha bajo un bug volador y esquiva un servidor caído" loading="eager">
+      </div>
+      <p class="tag">Jugable</p>
+    </div>
+    <div class="cabinet__deck">
+      <p class="cabinet__pitch">Corre, salta y agáchate. Un dino con audífonos contra cactus, laptops, servidores caídos y bugs, cada vez más rápido.</p>
+      <div class="cabinet__controls">
+        <span class="timer timer--best"><small>Tu récord</small><b data-dino-best>00000</b></span>
+        <a class="coin" href="dino.html" aria-label="Jugar GRUPAP Dino">Jugar</a>
       </div>
     </div>
   </article>
@@ -146,6 +168,6 @@
   <nav aria-label="Enlaces de GRUPAP"><a href="https://grupap.ec">grupap.ec</a> <a href="https://github.com/GrupAP">GitHub</a></nav>
 </footer>
 <script src="filter.js?v=cee86aad12" defer></script>
-<script src="machines.js?v=0a7bdbe8fd" defer></script>
+<script src="machines.js?v=b2059caa47" defer></script>
 </body>
 </html>

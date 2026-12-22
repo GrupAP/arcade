@@ -168,6 +168,7 @@ img{display:block;max-width:100%}
   width:100%;max-width:var(--floor);margin:0 auto;padding:1.5rem var(--gutter) 4rem;
   display:grid;gap:1.75rem 1.5rem;
   grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));
+  grid-auto-flow:dense;
 }
 .hall[data-filter=upcoming],.hall[data-filter=fair]{
   grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),21.5rem));justify-content:center;
@@ -299,6 +300,11 @@ img{display:block;max-width:100%}
 .buddy--sombrap img{animation:step 1.1s steps(2,jump-none) infinite alternate}
 .buddy--sombrap img+img{animation-delay:.35s}
 @keyframes step{to{translate:0 3px}}
+.cabinet .buddy.buddy--dino{--sunk:2px}
+.cabinet .buddy.buddy--moth{--sunk:-34px}
+.cabinet .buddy.buddy--dino img{width:92px;image-rendering:pixelated}
+.cabinet .buddy.buddy--moth img{width:clamp(64px,20cqi,80px);image-rendering:pixelated;animation:hover 1.2s steps(4,jump-none) infinite alternate}
+@keyframes hover{to{translate:0 -10px}}
 .buddy--turtle img{animation:peek 9s ease-in-out infinite}
 @keyframes peek{0%,55%,100%{translate:0 0}72%,84%{translate:0 54px}}
 .buddy.is-hopping:not(.buddy--sombrap),.buddy--sombrap.is-hopping img{animation:hop .5s cubic-bezier(.3,0,.4,1)}
@@ -357,6 +363,9 @@ img{display:block;max-width:100%}
   background:#140503;
   box-shadow:inset 0 0 0 2px #3a120a,0 0 0 2px #050403;
 }
+.timer--best{color:var(--neon);text-shadow:0 0 12px color-mix(in srgb,var(--neon) 65%,transparent);background:#16060f;box-shadow:inset 0 0 0 2px #4a1c39,0 0 0 2px #050403}
+.timer--best small{display:block;font:600 .8125rem/1.2 "Chakra Petch",sans-serif;color:var(--muted);text-shadow:none}
+.timer--best b{font-weight:400;font-size:2rem;line-height:.9}
 
 .coin{
   flex:1;
@@ -421,6 +430,7 @@ img{display:block;max-width:100%}
     grid-column:span 2;
     display:grid;grid-template:auto auto 1fr/minmax(0,1.65fr) minmax(0,1fr);column-gap:12px;
   }
+  .cabinet--full{grid-column:1/-1}
   .cabinet--wide .cabinet__stage,.cabinet--wide .cabinet__marquee{grid-column:1/-1}
   .cabinet--wide .cabinet__stage{padding:0 1.75rem}
   .cabinet--wide .buddy{--sunk:40px}

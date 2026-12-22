@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GRUPAP Dino</title>
+<meta name="description" content="Corre, salta y agáchate: un dino contra cactus, laptops, servidores caídos y bugs. Juega desde el navegador.">
+<meta name="theme-color" content="#0b0a09">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GRUPAP Dino">
+<meta property="og:description" content="Un dino contra cactus, laptops, servidores caídos y bugs. ¿Cuánto aguantas?">
+<meta property="og:url" content="https://arcade.grupap.ec/dino.html">
+<meta property="og:image" content="https://arcade.grupap.ec/covers/dino-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=656c0c1561">
+<link rel="stylesheet" href="dino.css?v=6b56ca7c90">
+</head>
+<body class="dino">
+<div class="room" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="topbar__button" href="./"><span aria-hidden="true">◀</span> Arcade</a>
+  <h1 class="topbar__title">GRUPAP Dino</h1>
+  <button class="topbar__button" type="button" data-sound aria-pressed="false">Sonido: <span data-sound-state>no</span></button>
+</header>
+
+<main class="machine">
+  <div class="machine__bezel">
+    <div class="stage" data-stage data-state="ready">
+      <canvas role="img" aria-label="Un dino corre por la ciudad de noche y esquiva obstáculos"></canvas>
+      <p class="score"><span class="score__best">Récord <b data-best>00000</b></span> <b data-score>00000</b></p>
+      <div class="panel" data-panel role="status">
+        <p class="panel__title" data-panel-title>GRUPAP Dino</p>
+        <p class="panel__text" data-panel-text></p>
+        <p class="panel__action" data-panel-action></p>
+      </div>
+    </div>
+  </div>
+  <div class="pads" data-pads>
+    <button class="pad pad--duck" type="button" data-pad="duck"><span aria-hidden="true">▼</span> Agacharse</button>
+    <button class="pad pad--jump" type="button" data-pad="jump"><span aria-hidden="true">▲</span> Saltar</button>
+  </div>
+  <p class="help help--keys"><kbd>Espacio</kbd> o <kbd>↑</kbd> salta, <kbd>↓</kbd> se agacha, <kbd>P</kbd> pausa. Mantén el salto para llegar más alto.</p>
+  <p class="help help--touch">Toca la pantalla para saltar. Desliza hacia abajo o mantén Agacharse para pasar bajo los bugs.</p>
+</main>
+<script src="dino-sprites.js?v=17bebec6f6" defer></script>
+<script src="dino.js?v=e5a0428b10" defer></script>
+</body>
+</html>
